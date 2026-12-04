@@ -1,48 +1,69 @@
+
 const translations = {
     tr: {
-        projectStatus: "● Geliştiriliyor",
-projectDescription: "Arkadaş grupları için tasarlanan, gerçek dünyada oynanan özel bir kovalamaca oyunu. Oyuncular, belirlenen oyun alanında avcılar ve kaçanlar olarak mücadele eder.",
-projectFooter: "Kişisel Proje — 2026",
-projectProgress: "GELİŞTİRİLİYOR ↗",
         home: "Ana Sayfa",
         about: "Hakkımda",
         projects: "Projeler",
-        music: "Müzik",
+        music: "Favori Şarkım",
+
         welcome: "DİJİTAL DÜNYAMA HOŞ GELDİN",
         role: "GELİŞTİRİCİ / ÜRETİCİ",
         description: "Fikirleri projelere, hayalleri gerçeğe dönüştürüyorum.",
         explore: "Projelerimi keşfet ↗",
         know: "Beni tanı",
-        aboutTitle: "Ben Oksijen.",
-        aboutText: "Burada hikâyem, ilgi alanlarım ve teknoloji yolculuğum yer alacak.",
-        projectsTitle: "Ürettiklerim.",
-        projectsText: "Projelerim ve çalışmalarım yakında burada.",
-        musicTitle: "En Sevdiğim Şarkı.",
-        musicStatus: "Henüz bağlanmadı",
-        musicText: "YouTube Music entegrasyonu hazırlanıyor."
-        
+
+        aboutLabel: "// 01 — HAKKIMDA",
+        aboutTitle: "Ben <span>Oksijen.</span>",
+        aboutText: "Merhabalar, ben Egemen. 14 yaşında kendi çapında projeler geliştirmeye çalışan biriyim. Bugüne kadar kayda değer veya tam bitirdiğim bir projem yok. Fakat bence her başarısızlık bir başarıdır, değil mi?!",
+
+        projectsLabel: "// 02 — PROJELERİM",
+        projectsTitle: "Ürettiklerim<span>.</span>",
+        projectName: "KAÇIŞ",
+        projectStatus: "● Geliştiriliyor",
+        projectDescription: "Arkadaş grupları için tasarlanan, gerçek dünyada oynanan özel bir kovalamaca oyunu. Oyuncular, belirlenen oyun alanında avcılar ve kaçanlar olarak mücadele eder.",
+        projectFooter: "Kişisel Proje — 2026",
+        projectProgress: "GELİŞTİRİLİYOR ↗",
+
+        musicLabel: "// 03 — FAVORİ ŞARKIM",
+        musicTitle: "En Sevdiğim <span>Şarkı.</span>",
+        songEyebrow: "AKLIMDA TEKRAR TEKRAR ÇALAN",
+        musicReasonLabel: "BU ŞARKI BENİM İÇİN",
+        musicQuote: "“Eğer dalgaları aşamıyorsan belki de kendini akışa bırakmalısın.”",
+
+        footer: "© 2026 dev.oksijen — Merakla tasarlandı."
     },
+
     en: {
-        projectStatus: "● In Development",
-projectDescription: "A real-world chase game designed for friend groups. Players compete as hunters and runners within a defined play area.",
-projectFooter: "Personal Project — 2026",
-projectProgress: "IN DEVELOPMENT ↗",
         home: "Home",
         about: "About",
         projects: "Projects",
-        music: "Music",
+        music: "Favorite Song",
+
         welcome: "WELCOME TO MY DIGITAL WORLD",
         role: "DEVELOPER / CREATOR",
         description: "Turning ideas into projects and dreams into reality.",
         explore: "Explore my projects ↗",
         know: "Get to know me",
-        aboutTitle: "I'm Oxygen.",
-        aboutText: "My story, interests and technology journey will be here.",
-        projectsTitle: "My Creations.",
-        projectsText: "My projects and works will be here soon.",
-        musicTitle: "My Favorite Song.",
-        musicStatus: "Not connected yet",
-        musicText: "YouTube Music integration is in progress."
+
+        aboutLabel: "// 01 — ABOUT ME",
+        aboutTitle: "I'm <span>Oxygen.</span>",
+        aboutText: "Hello, I'm Egemen. I'm 14 years old and I enjoy trying to develop my own projects. So far, I haven't completed a particularly remarkable project. But I believe every failure is a step toward success, don't you think?",
+
+        projectsLabel: "// 02 — MY PROJECTS",
+        projectsTitle: "What I've <span>Created.</span>",
+        projectName: "KAÇIŞ",
+        projectStatus: "● In Development",
+        projectDescription: "A real-world chase game designed for groups of friends. Players compete as hunters and runners within a designated play area.",
+        projectFooter: "Personal Project — 2026",
+        projectProgress: "IN DEVELOPMENT ↗",
+
+        musicLabel: "// 03 — MY FAVORITE SONG",
+        musicTitle: "My Favorite <span>Song.</span>",
+        songEyebrow: "PLAYING OVER AND OVER IN MY MIND",
+        musicReasonLabel: "WHAT THIS SONG MEANS TO ME",
+        musicQuote: "“If you can't overcome the waves, maybe you should let yourself go with the flow.”",
+
+        footer: "© 2026 dev.oksijen — Designed with curiosity."
     }
 };
 
@@ -67,21 +88,29 @@ function changeLanguage() {
     document.querySelector(".primary-btn").textContent = t.explore;
     document.querySelector(".secondary-btn").textContent = t.know;
 
-    document.querySelector("#about h2").textContent = t.aboutTitle;
+    document.querySelector("#about .section-label").textContent = t.aboutLabel;
+    document.querySelector("#about h2").innerHTML = t.aboutTitle;
     document.querySelector("#about > p:last-child").textContent = t.aboutText;
 
-    document.querySelector("#projects h2").textContent = t.projectsTitle;
-    document.querySelector("#projects > p:last-child").textContent = t.projectsText;
+    document.querySelector("#projects .section-label").textContent = t.projectsLabel;
+    document.querySelector("#projects h2").innerHTML = t.projectsTitle;
 
-    document.querySelector("#music h2").textContent = t.musicTitle;
-    document.querySelector(".music-card h3").textContent = t.musicStatus;
-    document.querySelector(".music-card p").textContent = t.musicText;
-document.querySelector(".project-status").textContent = t.projectStatus;
-document.querySelector(".project-featured > p").textContent = t.projectDescription;
+    document.querySelector(".project-featured h3").textContent = t.projectName;
+    document.querySelector(".project-status").textContent = t.projectStatus;
+    document.querySelector(".project-featured > p").textContent = t.projectDescription;
 
-const projectFooter = document.querySelectorAll(".project-footer span");
-projectFooter[0].textContent = t.projectFooter;
-projectFooter[1].textContent = t.projectProgress;
+    const projectFooter = document.querySelectorAll(".project-footer span");
+    projectFooter[0].textContent = t.projectFooter;
+    projectFooter[1].textContent = t.projectProgress;
+
+    document.querySelector("#music .section-label").textContent = t.musicLabel;
+    document.querySelector("#music h2").innerHTML = t.musicTitle;
+    document.querySelector(".song-eyebrow").textContent = t.songEyebrow;
+    document.querySelector(".song-reason-label").textContent = t.musicReasonLabel;
+    document.querySelector(".favorite-song-info blockquote").textContent = t.musicQuote;
+
+    document.querySelector("footer p").textContent = t.footer;
+
     languageBtn.textContent = currentLanguage === "tr" ? "EN" : "TR";
 }
 
