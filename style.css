@@ -788,3 +788,90 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+/* New Year message card */
+.new-year-card {
+    position: fixed;
+    right: 26px;
+    bottom: 24px;
+    z-index: 20;
+    width: min(330px, calc(100vw - 32px));
+    min-height: 112px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 42px 12px 12px;
+    overflow: hidden;
+    color: #fff;
+    text-decoration: none;
+    border: 1px solid #a855f777;
+    border-radius: 14px;
+    background: linear-gradient(120deg, #171020f5, #0b1711f5);
+    box-shadow: 0 10px 35px #0009, 0 0 24px #a855f722;
+    backdrop-filter: blur(12px);
+    transition: .25s ease;
+}
+
+.new-year-card:hover {
+    transform: translateY(-5px);
+    border-color: #39ff88;
+    box-shadow: 0 14px 40px #000a, 0 0 26px #39ff8830;
+}
+
+.new-year-card img {
+    width: 82px;
+    height: 86px;
+    flex: 0 0 82px;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+.new-year-card-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.new-year-card-copy strong {
+    font-size: 14px;
+    line-height: 1.35;
+    color: #fff;
+}
+
+.new-year-card-copy small {
+    color: #b9afc5;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.new-year-card-arrow {
+    position: absolute;
+    right: 15px;
+    top: 13px;
+    color: #39ff88;
+    font-size: 18px;
+}
+
+@media (max-width: 600px) {
+    .new-year-card {
+        right: 12px;
+        bottom: 12px;
+        width: min(300px, calc(100vw - 24px));
+        min-height: 92px;
+        gap: 11px;
+    }
+
+    .new-year-card img {
+        width: 66px;
+        height: 68px;
+        flex-basis: 66px;
+    }
+
+    .new-year-card-copy strong {
+        font-size: 13px;
+    }
+
+    .new-year-card-copy small {
+        font-size: 10px;
+    }
+}
