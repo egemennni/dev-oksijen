@@ -32,6 +32,7 @@ function getTargetYear() {
     return getIstanbulDate().year + 1;
 }
 
+// Mesajları yalnızca 1 Ocak'ta herkese göster
 export async function onRequestGet({ env }) {
     if (!env.DB) {
         return json({ error: "Database binding DB is missing." }, 500);
@@ -51,7 +52,7 @@ export async function onRequestGet({ env }) {
     const result = await env.DB.prepare(`
         SELECT id, display_name, message, is_anonymous, created_at
         FROM new_year_notes
-        WHERE target_year = ? AND status = 'approved'
+        WHERE target_year = ?
         ORDER BY created_at DESC
         LIMIT 200
     `).bind(today.year).all();
@@ -63,17 +64,10 @@ export async function onRequestGet({ env }) {
     });
 }
 
+// Yeni mesajları doğrudan kaydet
 export async function onRequestPost({ request, env }) {
     if (!env.DB) {
         return json({ error: "Database binding DB is missing." }, 500);
-    }
-
-    const contentLength = Number(
-        request.headers.get("content-length") || 0
-    );
-
-    if (contentLength > 8000) {
-        return json({ error: "İstek çok büyük." }, 413);
     }
 
     let body;
@@ -82,6 +76,10 @@ export async function onRequestPost({ request, env }) {
         body = await request.json();
     } catch {
         return json({ error: "Geçersiz JSON verisi." }, 400);
+    }
+
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+        return json({ error: "Geçersiz mesaj verisi." }, 400);
     }
 
     const message = typeof body.message === "string"
@@ -113,8 +111,8 @@ export async function onRequestPost({ request, env }) {
 
     await env.DB.prepare(`
         INSERT INTO new_year_notes
-        (id, display_name, message, is_anonymous, target_year, status)
-        VALUES (?, ?, ?, ?, ?, 'pending')
+        (id, display_name, message, is_anonymous, target_year)
+        VALUES (?, ?, ?, ?, ?)
     `).bind(
         id,
         displayName,
@@ -125,7 +123,7 @@ export async function onRequestPost({ request, env }) {
 
     return json({
         success: true,
-        message: "Notun alındı! Yayınlanmadan önce kontrol edilecek.",
+        message: "Mesajın ağaca bırakıldı! Yeni yılda buluşmak üzere 🎄",
         targetYear
     }, 201);
 }
