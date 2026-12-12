@@ -888,9 +888,11 @@ footer {
 }
 
 /* Keep website content above the canvas */
-body > *:not(#ambientCanvas) {
+main,
+footer {
     position: relative;
     z-index: 1;
+}
 }
 
 body {
