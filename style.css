@@ -875,3 +875,24 @@ footer {
         font-size: 10px;
     }
 }
+
+/* LIVE AMBIENT BACKGROUND */
+#ambientCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.75;
+}
+
+/* Keep website content above the canvas */
+body > *:not(#ambientCanvas) {
+    position: relative;
+    z-index: 1;
+}
+
+body {
+    isolation: isolate;
+}
